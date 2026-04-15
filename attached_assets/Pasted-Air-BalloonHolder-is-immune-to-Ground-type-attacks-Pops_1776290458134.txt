@@ -1,0 +1,252 @@
+Air BalloonHolder is immune to Ground-type attacks. Pops when holder is hit.
+Assault VestHolder's Sp. Def is 1.5x, but it can only select damaging moves.
+Choice BandHolder's Attack is 1.5x, but it can only select the first move it executes.
+Choice ScarfHolder's Speed is 1.5x, but it can only select the first move it executes.
+Choice SpecsHolder's Sp. Atk is 1.5x, but it can only select the first move it executes.
+Expert BeltHolder's attacks that are super effective against the target do 1.2x damage.
+Focus SashIf holder's HP is full, will survive an attack that would KO it with 1 HP. Single use.
+Heavy-Duty BootsWhen switching in, the holder is unaffected by hazards on its side of the field.
+LeftoversAt the end of every turn, holder restores 1/16 of its max HP.
+Life OrbHolder's attacks do 1.3x damage, and it loses 1/10 its max HP after the attack.
+Loaded DiceHolder's moves that hit 2-5 times hit 4-5 times; Population Bomb hits 4-10 times.
+Mental HerbCures holder of Attract, Disable, Encore, Heal Block, Taunt, Torment. Single use.
+Power HerbHolder's two-turn moves complete in one turn (except Sky Drop). Single use.
+Rocky HelmetIf holder is hit by a contact move, the attacker loses 1/6 of its max HP.
+Salac BerryRaises holder's Speed by 1 stage when at 1/4 max HP or less. Single use.
+Items
+Ability ShieldHolder's Ability cannot be changed, suppressed, or ignored by any effect.
+Absorb BulbRaises holder's Sp. Atk by 1 stage if hit by a Water-type attack. Single use.
+Adrenaline OrbRaises holder's Speed by 1 stage if it gets affected by Intimidate. Single use.
+Aguav BerryRestores 1/3 max HP at 1/4 max HP or less; confuses if -SpD Nature. Single use.
+Apicot BerryRaises holder's Sp. Def by 1 stage when at 1/4 max HP or less. Single use.
+Babiri BerryHalves damage taken from a supereffective Steel-type attack. Single use.
+Black BeltHolder's Fighting-type attacks have 1.2x power.
+Black GlassesHolder's Dark-type attacks have 1.2x power.
+Black SludgeEach turn, if holder is a Poison type, restores 1/16 max HP; loses 1/8 if not.
+Blunder PolicyIf the holder misses due to accuracy, its Speed is raised by 2 stages. Single use.
+Booster EnergyActivates the Protosynthesis or Quark Drive Abilities. Single use.
+Bright PowderThe accuracy of attacks against the holder is 0.9x.
+Cell BatteryRaises holder's Attack by 1 if hit by an Electric-type attack. Single use.
+CharcoalHolder's Fire-type attacks have 1.2x power.
+Charti BerryHalves damage taken from a supereffective Rock-type attack. Single use.
+Chesto BerryHolder wakes up if it is asleep. Single use.
+Chilan BerryHalves damage taken from a Normal-type attack. Single use.
+Chople BerryHalves damage taken from a supereffective Fighting-type attack. Single use.
+Clear AmuletPrevents other Pokemon from lowering the holder's stat stages.
+Coba BerryHalves damage taken from a supereffective Flying-type attack. Single use.
+Colbur BerryHalves damage taken from a supereffective Dark-type attack. Single use.
+Covert CloakHolder is not affected by the secondary effect of another Pokemon's attack.
+Custap BerryHolder moves first in its priority bracket when at 1/4 max HP or less. Single use.
+Damp RockHolder's use of Rain Dance lasts 8 turns instead of 5.
+Draco PlateHolder's Dragon-type attacks have 1.2x power. Judgment is Dragon type.
+Dragon FangHolder's Dragon-type attacks have 1.2x power.
+Dread PlateHolder's Dark-type attacks have 1.2x power. Judgment is Dark type.
+Earth PlateHolder's Ground-type attacks have 1.2x power. Judgment is Ground type.
+Eject ButtonIf holder survives a hit, it immediately switches out to a chosen ally. Single use.
+Eject PackIf the holder's stat stages are lowered, it switches to a chosen ally. Single use.
+Electric SeedIf the terrain is Electric Terrain, raises holder's Defense by 1 stage. Single use.
+Fairy FeatherHolder's Fairy-type attacks have 1.2x power.
+Figy BerryRestores 1/3 max HP at 1/4 max HP or less; confuses if -Atk Nature. Single use.
+Fist PlateHolder's Fighting-type attacks have 1.2x power. Judgment is Fighting type.
+Flame OrbAt the end of every turn, this item attempts to burn the holder.
+Flame PlateHolder's Fire-type attacks have 1.2x power. Judgment is Fire type.
+Ganlon BerryRaises holder's Defense by 1 stage when at 1/4 max HP or less. Single use.
+Grassy SeedIf the terrain is Grassy Terrain, raises holder's Defense by 1 stage. Single use.
+Grepa BerryCannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.
+Grip ClawHolder's partial-trapping moves always last 7 turns.
+Haban BerryHalves damage taken from a supereffective Dragon-type attack. Single use.
+Hard StoneHolder's Rock-type attacks have 1.2x power.
+Heat RockHolder's use of Sunny Day lasts 8 turns instead of 5.
+Iapapa BerryRestores 1/3 max HP at 1/4 max HP or less; confuses if -Def Nature. Single use.
+Icicle PlateHolder's Ice-type attacks have 1.2x power. Judgment is Ice type.
+Icy RockHolder's use of Snowscape lasts 8 turns instead of 5.
+Insect PlateHolder's Bug-type attacks have 1.2x power. Judgment is Bug type.
+Iron PlateHolder's Steel-type attacks have 1.2x power. Judgment is Steel type.
+Kasib BerryHalves damage taken from a supereffective Ghost-type attack. Single use.
+Kebia BerryHalves damage taken from a supereffective Poison-type attack. Single use.
+Kee BerryRaises holder's Defense by 1 stage after it is hit by a physical attack. Single use.
+Kelpsy BerryCannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.
+King's RockHolder's attacks without a chance to flinch gain a 10% chance to flinch.
+Lagging TailHolder moves last in its priority bracket.
+Lansat BerryHolder gains the Focus Energy effect when at 1/4 max HP or less. Single use.
+Leppa BerryRestores 10 PP to the first of the holder's moves to reach 0 PP. Single use.
+Liechi BerryRaises holder's Attack by 1 stage when at 1/4 max HP or less. Single use.
+Light ClayHolder's use of Aurora Veil, Light Screen, or Reflect lasts 8 turns instead of 5.
+Lum BerryHolder cures itself if it has a non-volatile status or is confused. Single use.
+Luminous MossRaises holder's Sp. Def by 1 stage if hit by a Water-type attack. Single use.
+MagnetHolder's Electric-type attacks have 1.2x power.
+Mago BerryRestores 1/3 max HP at 1/4 max HP or less; confuses if -Spe Nature. Single use.
+Maranga BerryRaises holder's Sp. Def by 1 stage after it is hit by a special attack. Single use.
+Meadow PlateHolder's Grass-type attacks have 1.2x power. Judgment is Grass type.
+Metal CoatHolder's Steel-type attacks have 1.2x power.
+MetronomeDamage of moves used on consecutive turns is increased. Max 2x after 5 turns.
+Micle BerryHolder's next move has 1.2x accuracy when at 1/4 max HP or less. Single use.
+Mind PlateHolder's Psychic-type attacks have 1.2x power. Judgment is Psychic type.
+Miracle SeedHolder's Grass-type attacks have 1.2x power.
+Mirror HerbWhen an opposing Pokemon raises a stat stage, the holder copies it. Single use.
+Misty SeedIf the terrain is Misty Terrain, raises holder's Sp. Def by 1 stage. Single use.
+Muscle BandHolder's physical attacks have 1.1x power.
+Mystic WaterHolder's Water-type attacks have 1.2x power.
+Never-Melt IceHolder's Ice-type attacks have 1.2x power.
+Normal GemHolder's first successful Normal-type attack will have 1.3x power. Single use.
+Occa BerryHalves damage taken from a supereffective Fire-type attack. Single use.
+Passho BerryHalves damage taken from a supereffective Water-type attack. Single use.
+Payapa BerryHalves damage taken from a supereffective Psychic-type attack. Single use.
+Petaya BerryRaises holder's Sp. Atk by 1 stage when at 1/4 max HP or less. Single use.
+Pixie PlateHolder's Fairy-type attacks have 1.2x power. Judgment is Fairy type.
+Poison BarbHolder's Poison-type attacks have 1.2x power.
+Pretty FeatherThough this feather is beautiful, it's just a regular feather and has no effect.
+Protective PadsHolder's moves are protected from adverse contact effects, except Pickpocket.
+Psychic SeedIf the terrain is Psychic Terrain, raises holder's Sp. Def by 1 stage. Single use.
+Punching GloveHolder's punch-based attacks have 1.1x power and do not make contact.
+Quick ClawEach turn, holder has a 20% chance to move first in its priority bracket.
+Razor ClawHolder's critical hit ratio is raised by 1 stage.
+Razor FangHolder's attacks without a chance to flinch gain a 10% chance to flinch.
+Red CardIf holder survives a hit, attacker is forced to switch to a random ally. Single use.
+Rindo BerryHalves damage taken from a supereffective Grass-type attack. Single use.
+Room ServiceIf Trick Room is active, the holder's Speed is lowered by 1 stage. Single use.
+Roseli BerryHalves damage taken from a supereffective Fairy-type attack. Single use.
+Safety GogglesHolder is immune to powder moves and damage from Sandstorm or Hail.
+Scope LensHolder's critical hit ratio is raised by 1 stage.
+Sharp BeakHolder's Flying-type attacks have 1.2x power.
+Shed ShellHolder cannot be prevented from choosing to switch out by any effect.
+Shell BellAfter an attack, holder gains 1/8 of the damage in HP dealt to other Pokemon.
+Shuca BerryHalves damage taken from a supereffective Ground-type attack. Single use.
+Silk ScarfHolder's Normal-type attacks have 1.2x power.
+Silver PowderHolder's Bug-type attacks have 1.2x power.
+Sitrus BerryRestores 1/4 max HP when at 1/2 max HP or less. Single use.
+Sky PlateHolder's Flying-type attacks have 1.2x power. Judgment is Flying type.
+Smooth RockHolder's use of Sandstorm lasts 8 turns instead of 5.
+SnowballRaises holder's Attack by 1 if hit by an Ice-type attack. Single use.
+Soft SandHolder's Ground-type attacks have 1.2x power.
+Spell TagHolder's Ghost-type attacks have 1.2x power.
+Splash PlateHolder's Water-type attacks have 1.2x power. Judgment is Water type.
+Spooky PlateHolder's Ghost-type attacks have 1.2x power. Judgment is Ghost type.
+Starf BerryRaises a random stat by 2 when at 1/4 max HP or less (not acc/eva). Single use.
+Sticky BarbEach turn, holder loses 1/8 max HP. An attacker making contact can receive it.
+Stone PlateHolder's Rock-type attacks have 1.2x power. Judgment is Rock type.
+Tanga BerryHalves damage taken from a supereffective Bug-type attack. Single use.
+Terrain ExtenderHolder's use of Electric/Grassy/Misty/Psychic Terrain lasts 8 turns instead of 5.
+Throat SprayRaises holder's Special Attack by 1 stage after it uses a sound move. Single use.
+Toxic OrbAt the end of every turn, this item attempts to badly poison the holder.
+Toxic PlateHolder's Poison-type attacks have 1.2x power. Judgment is Poison type.
+Twisted SpoonHolder's Psychic-type attacks have 1.2x power.
+Utility UmbrellaThe holder ignores rain- and sun-based effects.
+Wacan BerryHalves damage taken from a supereffective Electric-type attack. Single use.
+Weakness PolicyIf holder is hit super effectively, raises Attack, Sp. Atk by 2 stages. Single use.
+White HerbRestores all lowered stat stages to 0 when one is less than 0. Single use.
+Wide LensThe accuracy of attacks by the holder is 1.1x.
+Wiki BerryRestores 1/3 max HP at 1/4 max HP or less; confuses if -SpA Nature. Single use.
+Wise GlassesHolder's special attacks have 1.1x power.
+Yache BerryHalves damage taken from a supereffective Ice-type attack. Single use.
+Zap PlateHolder's Electric-type attacks have 1.2x power. Judgment is Electric type.
+Zoom LensThe accuracy of attacks by the holder is 1.2x if it moves after its target.
+Pokémon-specific items
+Adamant CrystalIf held by a Dialga, its Steel- and Dragon-type attacks have 1.2x power.
+Adamant OrbIf held by a Dialga, its Steel- and Dragon-type attacks have 1.2x power.
+Cornerstone MaskOgerpon-Cornerstone: 1.2x power attacks; Terastallize to gain Embody Aspect.
+Griseous CoreIf held by a Giratina, its Ghost- and Dragon-type attacks have 1.2x power.
+Griseous OrbIf held by a Giratina, its Ghost- and Dragon-type attacks have 1.2x power.
+Hearthflame MaskOgerpon-Hearthflame: 1.2x power attacks; Terastallize to gain Embody Aspect.
+Light BallIf held by a Pikachu, its Attack and Sp. Atk are doubled.
+Lustrous GlobeIf held by a Palkia, its Water- and Dragon-type attacks have 1.2x power.
+Lustrous OrbIf held by a Palkia, its Water- and Dragon-type attacks have 1.2x power.
+Rusted ShieldIf held by a Zamazenta, this item changes its forme to Crowned Shield.
+Rusted SwordIf held by a Zacian, this item changes its forme to Crowned Sword.
+Soul DewIf held by a Latias/Latios, its Dragon- and Psychic-type moves have 1.2x power.
+Wellspring MaskOgerpon-Wellspring: 1.2x power attacks; Terastallize to gain Embody Aspect.
+Usually useless items
+Aspear BerryHolder is cured if it is frozen. Single use.
+Big RootHolder gains 1.3x HP from draining/Aqua Ring/Ingrain/Leech Seed/Strength Sap.
+Binding BandHolder's partial-trapping moves deal 1/6 max HP per turn instead of 1/8.
+Cheri BerryHolder cures itself if it is paralyzed. Single use.
+Destiny KnotIf holder becomes infatuated, the other Pokemon also becomes infatuated.
+Enigma BerryRestores 1/4 max HP after holder is hit by a supereffective move. Single use.
+Float StoneHolder's weight is halved.
+Focus BandHolder has a 10% chance to survive an attack that would KO it with 1 HP.
+Iron BallHolder is grounded, Speed halved. If Flying type, takes neutral Ground damage.
+Jaboca BerryIf holder is hit by a physical move, attacker loses 1/8 of its max HP. Single use.
+Oran BerryRestores 10 HP when at 1/2 max HP or less. Single use.
+Pecha BerryHolder is cured if it is poisoned. Single use.
+Persim BerryHolder is cured if it is confused. Single use.
+Power AnkletHolder's Speed is halved. The Klutz Ability does not ignore this effect.
+Power BandHolder's Speed is halved. The Klutz Ability does not ignore this effect.
+Power BeltHolder's Speed is halved. The Klutz Ability does not ignore this effect.
+Power BracerHolder's Speed is halved. The Klutz Ability does not ignore this effect.
+Power LensHolder's Speed is halved. The Klutz Ability does not ignore this effect.
+Power WeightHolder's Speed is halved. The Klutz Ability does not ignore this effect.
+Rawst BerryHolder is cured if it is burned. Single use.
+Ring TargetThe holder's type immunities granted solely by its typing are negated.
+Rowap BerryIf holder is hit by a special move, attacker loses 1/8 of its max HP. Single use.
+Useless items
+Auspicious ArmorEvolves Charcadet into Armarouge when used.
+Beast BallA special Poke Ball designed to catch Ultra Beasts.
+Berry SweetEvolves Milcery into Alcremie when held and spun around.
+Big NuggetA big nugget of pure gold that gives off a lustrous gleam.
+Bottle CapUsed for Hyper Training. One of a Pokemon's stats is calculated with an IV of 31.
+Chipped PotEvolves Sinistea-Antique into Polteageist-Antique when used.
+Clover SweetEvolves Milcery into Alcremie when held and spun around.
+Cracked PotEvolves Sinistea into Polteageist when used.
+Dawn StoneEvolves certain species of Pokemon when used.
+Dive BallA Poke Ball that works especially well on Pokemon that live underwater.
+Dragon ScaleEvolves Seadra into Kingdra when traded.
+Dream BallA Poke Ball that makes it easier to catch wild Pokémon while they're asleep.
+Dubious DiscEvolves Porygon2 into Porygon-Z when traded.
+Dusk BallA Poke Ball that makes it easier to catch wild Pokemon at night or in caves.
+Dusk StoneEvolves certain species of Pokemon when used.
+ElectirizerEvolves Electabuzz into Electivire when traded.
+Fast BallA Poke Ball that makes it easier to catch Pokemon which are quick to run away.
+Fire StoneEvolves certain species of Pokemon when used.
+Flower SweetEvolves Milcery into Alcremie when held and spun around.
+Friend BallA Poke Ball that makes caught Pokemon more friendly.
+Galarica CuffEvolves Galarian Slowpoke into Galarian Slowbro when used.
+Galarica WreathEvolves Galarian Slowpoke into Galarian Slowking when used.
+Gold Bottle CapUsed for Hyper Training. All of a Pokemon's stats are calculated with an IV of 31.
+Great BallA high-performance Ball that provides a higher catch rate than a Poke Ball.
+Heal BallA remedial Poke Ball that restores the caught Pokemon's HP and status problem.
+Heavy BallA Poke Ball for catching very heavy Pokemon.
+Hondew BerryCannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.
+Ice StoneEvolves certain species of Pokemon when used.
+Leaf StoneEvolves certain species of Pokemon when used.
+Level BallA Poke Ball for catching Pokemon that are a lower level than your own.
+Love BallPoke Ball for catching Pokemon that are the opposite gender of your Pokemon.
+Love SweetEvolves Milcery into Alcremie when held and spun around.
+Lure BallA Poke Ball for catching Pokemon hooked by a Rod when fishing.
+Luxury BallA comfortable Poke Ball that makes a caught wild Pokemon quickly grow friendly.
+MagmarizerEvolves Magmar into Magmortar when traded.
+Malicious ArmorEvolves Charcadet into Ceruledge when used.
+Master BallThe best Ball with the ultimate performance. It will catch any wild Pokemon.
+Masterpiece TeacupEvolves Poltchageist-Artisan into Sinistcha-Masterpiece when used.
+Metal AlloyEvolves Duraludon into Archaludon when used.
+Moon BallA Poke Ball for catching Pokemon that evolve using the Moon Stone.
+Moon StoneEvolves certain species of Pokemon when used.
+Nest BallA Poke Ball that works especially well on weaker Pokemon in the wild.
+Net BallA Poke Ball that works especially well on Water- and Bug-type Pokemon.
+Oval StoneEvolves Happiny into Chansey when held and leveled up during the day.
+Poke BallA device for catching wild Pokemon. It is designed as a capsule system.
+Pomeg BerryCannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.
+Premier BallA rare Poke Ball that has been crafted to commemorate an event.
+Prism ScaleEvolves Feebas into Milotic when traded.
+ProtectorEvolves Rhydon into Rhyperior when traded.
+Qualot BerryCannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.
+Quick BallA Poke Ball that provides a better catch rate at the start of a wild encounter.
+Rare BoneNo competitive use other than when used with Fling.
+Reaper ClothEvolves Dusclops into Dusknoir when traded.
+Repeat BallA Poke Ball that works well on Pokemon species that were previously caught.
+Ribbon SweetEvolves Milcery into Alcremie when held and spun around.
+Safari BallA special Poke Ball that is used only in the Safari Zone and Great Marsh.
+Shiny StoneEvolves certain species of Pokemon when used.
+Sport BallA special Poke Ball for the Bug-Catching Contest.
+Star SweetEvolves Milcery into Alcremie when held and spun around.
+Strawberry SweetEvolves Milcery into Alcremie when held and spun around.
+Sun StoneEvolves certain species of Pokemon when used.
+Sweet AppleEvolves Applin into Appletun when used.
+Syrupy AppleEvolves Applin into Dipplin when used.
+Tamato BerryCannot be eaten by the holder. No effect when eaten with Bug Bite or Pluck.
+Tart AppleEvolves Applin into Flapple when used.
+Thunder StoneEvolves certain species of Pokemon when used.
+Timer BallA Poke Ball that becomes better the more turns there are in a battle.
+Ultra BallAn ultra-performance Ball that provides a higher catch rate than a Great Ball.
+Unremarkable TeacupEvolves Poltchageist into Sinistcha when used.
+Up-GradeEvolves Porygon into Porygon2 when traded.
+Water StoneEvolves certain species of Pokemon when used.

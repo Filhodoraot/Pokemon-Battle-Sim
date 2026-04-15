@@ -5,6 +5,7 @@ import { ITEMS, ITEM_CATEGORIES } from "../data/items";
 import { NATURES, getNatureMultiplier, NATURE_STAT_LABELS } from "../data/natures";
 import type { Pokemon, IVs, EVs } from "../data/types";
 import type { Move } from "../data/types";
+import { BATTLE_FORMATS, FORMAT_LABELS, TIER_COLORS, isPokemonAllowedInFormat, type BattleFormat } from "../data/formats";
 import { TypeBadge } from "../components/TypeBadge";
 import { calculateStat } from "../engine/battleEngine";
 
@@ -35,11 +36,6 @@ const COLOR_MAP: Record<StatColor, string> = {
   green: "#4ade80",
   yellow: "#facc15",
   red: "#f87171",
-};
-
-const TIER_ORDER = ["Uber", "OU", "UU", "RU", "NU", "PU"] as const;
-const TIER_COLORS: Record<string, string> = {
-  Uber: "#f87171", OU: "#fb923c", UU: "#facc15", RU: "#4ade80", NU: "#60a5fa", PU: "#a78bfa",
 };
 
 const ALL_MOVES = Object.values(MOVES).sort((a, b) => a.name.localeCompare(b.name));
@@ -489,7 +485,7 @@ export function TeamBuilder({ onStartBattle, onBack }: TeamBuilderProps) {
   const [opponentTeam, setOpponentTeam] = useState<(EditedPokemon | null)[]>([null, null, null, null, null, null]);
   const [selectedSlot, setSelectedSlot] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState("");
-  const [tierFilter, setTierFilter] = useState<string>("All");
+  const [formatFilter, setFormatFilter] = useState<BattleFormat>("Uber");
   const [typeFilter, setTypeFilter] = useState<string>("All");
 
   const activeTeam = mode === "player" ? playerTeam : opponentTeam;
@@ -504,17 +500,17 @@ export function TeamBuilder({ onStartBattle, onBack }: TeamBuilderProps) {
 
   const filteredPokemon = useMemo(() => {
     return POKEMON_ROSTER.filter(p => {
-      if (tierFilter !== "All" && p.tier !== tierFilter) return false;
+      if (!isPokemonAllowedInFormat(p, formatFilter)) return false;
       if (typeFilter !== "All" && !p.types.includes(typeFilter as any)) return false;
       if (searchQuery && !p.name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
       return true;
     }).sort((a, b) => {
-      const ta = TIER_ORDER.indexOf(a.tier as any);
-      const tb = TIER_ORDER.indexOf(b.tier as any);
+      const ta = BATTLE_FORMATS.indexOf(a.tier);
+      const tb = BATTLE_FORMATS.indexOf(b.tier);
       if (ta !== tb) return ta - tb;
       return a.pokedexId - b.pokedexId;
     });
-  }, [tierFilter, typeFilter, searchQuery]);
+  }, [formatFilter, typeFilter, searchQuery]);
 
   const addToSlot = useCallback((pokemon: Pokemon) => {
     const freeSlot = activeTeam.findIndex(s => s === null);
@@ -605,14 +601,15 @@ export function TeamBuilder({ onStartBattle, onBack }: TeamBuilderProps) {
               className="w-full text-sm bg-muted border border-border rounded px-2 py-1.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
             />
             <div className="flex gap-1 flex-wrap">
-              {["All", ...TIER_ORDER].map(t => (
-                <button key={t} onClick={() => setTierFilter(t)}
+              {BATTLE_FORMATS.map(t => (
+                <button key={t} onClick={() => setFormatFilter(t)}
                   className={`text-[10px] px-2 py-0.5 rounded font-bold border transition-all cursor-pointer
-                    ${tierFilter === t
+                    ${formatFilter === t
                       ? "border-current"
                       : "border-border text-muted-foreground hover:text-foreground"}`}
-                  style={tierFilter === t ? { color: TIER_COLORS[t] ?? "#aaa", background: `${TIER_COLORS[t] ?? "#aaa"}20` } : {}}
-                >{t}</button>
+                  style={formatFilter === t ? { color: TIER_COLORS[t], background: `${TIER_COLORS[t]}20` } : {}}
+                  title={t === "Uber" ? "Permite Ubers, OU e UU" : t === "OU" ? "Permite OU e UU" : "Permite apenas UU"}
+                >{FORMAT_LABELS[t]}</button>
               ))}
             </div>
             <div className="flex gap-1 flex-wrap">
@@ -625,7 +622,9 @@ export function TeamBuilder({ onStartBattle, onBack }: TeamBuilderProps) {
                 >{t}</button>
               ))}
             </div>
-            <div className="text-[10px] text-muted-foreground">{filteredPokemon.length} Pokémon</div>
+            <div className="text-[10px] text-muted-foreground">
+              {filteredPokemon.length} Pokémon no formato {FORMAT_LABELS[formatFilter]}
+            </div>
           </div>
 
           {/* List */}

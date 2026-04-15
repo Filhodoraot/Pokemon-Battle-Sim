@@ -85,7 +85,7 @@ export interface EVs {
 export const PERFECT_IVS: IVs = { hp: 31, attack: 31, defense: 31, specialAttack: 31, specialDefense: 31, speed: 31 };
 export const ZERO_EVS: EVs = { hp: 0, attack: 0, defense: 0, specialAttack: 0, specialDefense: 0, speed: 0 };
 
-export type Tier = "Uber" | "OU" | "UU" | "RU" | "NU" | "PU";
+export type Tier = "Uber" | "OU" | "UU";
 
 export interface Pokemon {
   id: string;

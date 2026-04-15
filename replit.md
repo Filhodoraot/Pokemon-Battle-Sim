@@ -4,6 +4,8 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+Pokemon Battle Simulator lives in `artifacts/pokemon-battle` with a Socket.IO multiplayer API in `artifacts/api-server`. The simulator currently targets Ubers, OverUsed, and UU formats, and the Team Builder item database is populated from the user's provided competitive item list.
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces

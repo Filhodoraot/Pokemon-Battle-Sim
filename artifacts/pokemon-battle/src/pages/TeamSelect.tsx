@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { POKEMON_ROSTER } from "../data/pokemon";
 import type { Pokemon } from "../data/types";
+import { BATTLE_FORMATS, FORMAT_LABELS, TIER_COLORS, getPokemonForFormat, type BattleFormat } from "../data/formats";
 import { TypeBadge } from "../components/TypeBadge";
 import { calculateStat } from "../engine/battleEngine";
 
@@ -64,6 +65,9 @@ function PokemonCard({
           <div className="flex items-center gap-1.5 flex-wrap mb-1">
             <span className="font-bold text-sm text-foreground">{pokemon.name}</span>
             <span className="text-xs text-muted-foreground">Lv{pokemon.level}</span>
+            <span className="text-[9px] px-1 py-0 rounded font-bold" style={{ color: TIER_COLORS[pokemon.tier], background: `${TIER_COLORS[pokemon.tier]}20` }}>
+              {pokemon.tier}
+            </span>
           </div>
           <div className="flex gap-1 flex-wrap mb-2">
             {pokemon.types.map(t => <TypeBadge key={t} type={t} size="sm" />)}
@@ -96,6 +100,8 @@ export function TeamSelect({ onStart, onBack }: TeamSelectProps) {
   const [playerChoice, setPlayerChoice] = useState<string | null>(null);
   const [opponentChoice, setOpponentChoice] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"player" | "opponent">("player");
+  const [format, setFormat] = useState<BattleFormat>("Uber");
+  const availablePokemon = useMemo(() => getPokemonForFormat(format, POKEMON_ROSTER), [format]);
 
   const playerPokemon = POKEMON_ROSTER.find(p => p.id === playerChoice) ?? null;
   const opponentPokemon = POKEMON_ROSTER.find(p => p.id === opponentChoice) ?? null;
@@ -116,7 +122,7 @@ export function TeamSelect({ onStart, onBack }: TeamSelectProps) {
               ⚡ Quick Battle
             </div>
             <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-              Gen I–VIII mechanics
+              {FORMAT_LABELS[format]}
             </span>
           </div>
         </div>
@@ -128,6 +134,25 @@ export function TeamSelect({ onStart, onBack }: TeamSelectProps) {
           <p className="text-muted-foreground text-sm">
             Choose a Pokémon for each side, then start the battle
           </p>
+          <div className="mt-3 flex justify-center gap-2">
+            {BATTLE_FORMATS.map((item) => (
+              <button
+                key={item}
+                onClick={() => {
+                  setFormat(item);
+                  setPlayerChoice(null);
+                  setOpponentChoice(null);
+                  setActiveTab("player");
+                }}
+                className={`px-3 py-1 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
+                  format === item ? "border-current" : "border-border text-muted-foreground hover:text-foreground"
+                }`}
+                style={format === item ? { color: TIER_COLORS[item], background: `${TIER_COLORS[item]}20` } : {}}
+              >
+                {FORMAT_LABELS[item]}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="flex gap-2 mb-4 border-b border-border">
@@ -152,7 +177,7 @@ export function TeamSelect({ onStart, onBack }: TeamSelectProps) {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-          {POKEMON_ROSTER.map(pokemon => (
+          {availablePokemon.map(pokemon => (
             <PokemonCard
               key={pokemon.id}
               pokemon={pokemon}

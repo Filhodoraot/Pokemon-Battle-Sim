@@ -428,4 +428,9 @@ export const MOVES: Record<string, Move> = {
     description: "The user attacks the target at full power.",
     selfStatChanges: [{ stat: "specialAttack", stages: -2 }],
   },
+  alluring_voice: {
+    id: "alluring_voice", name: "Alluring Voice", type: "Fairy", category: "Special",
+    power: 80, accuracy: 100, pp: 10, maxPp: 10,
+    description: "The user attacks using an angelic voice.",
+  },
 };
