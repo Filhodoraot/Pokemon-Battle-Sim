@@ -9,7 +9,7 @@ import type { Pokemon } from "./data/types";
 
 const queryClient = new QueryClient();
 
-type Screen = "home" | "team-builder" | "quick-battle" | "battle" | "online";
+type Screen = "home" | "team-builder" | "local-builder" | "quick-battle" | "battle" | "online";
 
 function AppContent() {
   const [screen, setScreen] = useState<Screen>("home");
@@ -17,18 +17,23 @@ function AppContent() {
   const [opponentPokemon, setOpponentPokemon] = useState<Pokemon | null>(null);
   const [playerTeam, setPlayerTeam] = useState<Pokemon[]>([]);
   const [opponentTeam, setOpponentTeam] = useState<Pokemon[]>([]);
+  const [battleMode, setBattleMode] = useState<"cpu" | "local">("cpu");
 
   function handleQuickBattleStart(player: Pokemon, opponent: Pokemon) {
+    setPlayerTeam([player]);
+    setOpponentTeam([opponent]);
     setPlayerPokemon(player);
     setOpponentPokemon(opponent);
+    setBattleMode("cpu");
     setScreen("battle");
   }
 
-  function handleTeamBattleStart(pTeam: Pokemon[], oTeam: Pokemon[]) {
+  function handleTeamBattleStart(pTeam: Pokemon[], oTeam: Pokemon[], mode: "cpu" | "local" = "cpu") {
     setPlayerTeam(pTeam);
     setOpponentTeam(oTeam);
     setPlayerPokemon(pTeam[0]);
     setOpponentPokemon(oTeam[0]);
+    setBattleMode(mode);
     setScreen("battle");
   }
 
@@ -43,6 +48,9 @@ function AppContent() {
       <BattleArena
         playerPokemon={playerPokemon}
         opponentPokemon={opponentPokemon}
+        playerTeam={playerTeam.length ? playerTeam : [playerPokemon]}
+        opponentTeam={opponentTeam.length ? opponentTeam : [opponentPokemon]}
+        mode={battleMode}
         onReset={handleReset}
       />
     );
@@ -51,7 +59,16 @@ function AppContent() {
   if (screen === "team-builder") {
     return (
       <TeamBuilder
-        onStartBattle={handleTeamBattleStart}
+        onStartBattle={(pTeam, oTeam) => handleTeamBattleStart(pTeam, oTeam, "cpu")}
+        onBack={() => setScreen("home")}
+      />
+    );
+  }
+
+  if (screen === "local-builder") {
+    return (
+      <TeamBuilder
+        onStartBattle={(pTeam, oTeam) => handleTeamBattleStart(pTeam, oTeam, "local")}
         onBack={() => setScreen("home")}
       />
     );
@@ -73,16 +90,19 @@ function AppContent() {
         onBattleStart={(_socket, _code, _isHost, myPokemon, oppPokemon) => {
           setPlayerPokemon(myPokemon);
           setOpponentPokemon(oppPokemon);
+          setPlayerTeam([myPokemon]);
+          setOpponentTeam([oppPokemon]);
+          setBattleMode("cpu");
           setScreen("battle");
         }}
       />
     );
   }
 
-  return <HomeScreen onTeamBuilder={() => setScreen("team-builder")} onQuickBattle={() => setScreen("quick-battle")} onOnline={() => setScreen("online")} />;
+  return <HomeScreen onTeamBuilder={() => setScreen("team-builder")} onLocal={() => setScreen("local-builder")} onQuickBattle={() => setScreen("quick-battle")} onOnline={() => setScreen("online")} />;
 }
 
-function HomeScreen({ onTeamBuilder, onQuickBattle, onOnline }: { onTeamBuilder: () => void; onQuickBattle: () => void; onOnline: () => void }) {
+function HomeScreen({ onTeamBuilder, onLocal, onQuickBattle, onOnline }: { onTeamBuilder: () => void; onLocal: () => void; onQuickBattle: () => void; onOnline: () => void }) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <header className="border-b border-border bg-card/80 backdrop-blur-sm px-6 py-3">
@@ -99,7 +119,7 @@ function HomeScreen({ onTeamBuilder, onQuickBattle, onOnline }: { onTeamBuilder:
             <p className="text-muted-foreground text-lg">Monte seu time, escolha seus golpes e batalhe com mecânicas reais</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <button
               onClick={onTeamBuilder}
               className="group rounded-2xl border border-primary/30 bg-primary/10 p-6 text-left hover:bg-primary/15 hover:border-primary/50 transition-all cursor-pointer"
@@ -107,12 +127,23 @@ function HomeScreen({ onTeamBuilder, onQuickBattle, onOnline }: { onTeamBuilder:
             >
               <div className="text-3xl mb-3">🏗️</div>
               <div className="font-bold text-lg text-foreground mb-1">Team Builder</div>
-              <div className="text-sm text-muted-foreground mb-3">Monte times completos com EVs, IVs, itens e naturezas. Estilo Showdown.</div>
+              <div className="text-sm text-muted-foreground mb-3">Monte times de 6 com EVs, IVs, itens, Tera Type e trocas durante a partida.</div>
               <div className="flex flex-wrap gap-1.5">
                 <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 font-semibold">Uber</span>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 font-semibold">OU</span>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 font-semibold">UU</span>
               </div>
+            </button>
+
+            <button
+              onClick={onLocal}
+              className="group rounded-2xl border border-purple-500/30 bg-purple-500/10 p-6 text-left hover:bg-purple-500/15 hover:border-purple-500/50 transition-all cursor-pointer"
+              data-testid="btn-local-battle"
+            >
+              <div className="text-3xl mb-3">🎮</div>
+              <div className="font-bold text-lg text-foreground mb-1">1v1 Local</div>
+              <div className="text-sm text-muted-foreground mb-3">Dois jogadores no mesmo PC, com tela dividida e times completos de 6.</div>
+              <div className="text-xs text-purple-300/80">Jogador 1 vs Jogador 2</div>
             </button>
 
             <button
@@ -122,7 +153,7 @@ function HomeScreen({ onTeamBuilder, onQuickBattle, onOnline }: { onTeamBuilder:
             >
               <div className="text-3xl mb-3">⚔️</div>
               <div className="font-bold text-lg text-foreground mb-1">Batalha Rápida</div>
-              <div className="text-sm text-muted-foreground mb-3">Escolha 1 Pokémon por lado e entre na batalha imediatamente.</div>
+              <div className="text-sm text-muted-foreground mb-3">Escolha 1 Pokémon por lado e entre na batalha imediatamente contra a CPU.</div>
               <div className="text-xs text-muted-foreground/60">Todos os tiers • Início instantâneo</div>
             </button>
 
@@ -140,8 +171,8 @@ function HomeScreen({ onTeamBuilder, onQuickBattle, onOnline }: { onTeamBuilder:
 
           <div className="grid grid-cols-3 gap-4 text-center">
             {[
-              { label: "Pokémon", value: "30+" },
-              { label: "Golpes", value: "50+" },
+              { label: "Pokémon", value: "860+" },
+              { label: "Golpes", value: "900+" },
               { label: "Tipos", value: "18" },
             ].map(stat => (
               <div key={stat.label} className="rounded-xl bg-card/40 border border-border p-3">

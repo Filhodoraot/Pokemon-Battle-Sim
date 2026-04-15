@@ -3,7 +3,7 @@ import { POKEMON_ROSTER } from "../data/pokemon";
 import { MOVES } from "../data/moves";
 import { ITEMS, ITEM_CATEGORIES } from "../data/items";
 import { NATURES, getNatureMultiplier, NATURE_STAT_LABELS } from "../data/natures";
-import type { Pokemon, IVs, EVs } from "../data/types";
+import type { Pokemon, IVs, EVs, PokemonType } from "../data/types";
 import type { Move } from "../data/types";
 import { BATTLE_FORMATS, FORMAT_LABELS, TIER_COLORS, isPokemonAllowedInFormat, type BattleFormat } from "../data/formats";
 import { TypeBadge } from "../components/TypeBadge";
@@ -14,6 +14,7 @@ const EV_STAT_CAP = 252;
 
 const STAT_KEYS = ["hp", "attack", "defense", "specialAttack", "specialDefense", "speed"] as const;
 type StatKey = typeof STAT_KEYS[number];
+const POKEMON_TYPES: PokemonType[] = ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"];
 
 const STAT_LABELS: Record<StatKey, string> = {
   hp: "HP", attack: "Atk", defense: "Def",
@@ -46,6 +47,7 @@ interface EditedPokemon extends Pokemon {
   nature: string;
   item: string;
   nickname: string;
+  teraType: PokemonType;
 }
 
 function makeEdited(p: Pokemon): EditedPokemon {
@@ -56,6 +58,7 @@ function makeEdited(p: Pokemon): EditedPokemon {
     nature: p.nature ?? "Hardy",
     item: p.item ?? "none",
     nickname: p.nickname ?? "",
+    teraType: p.teraType ?? p.types[0],
   };
 }
 
@@ -72,13 +75,13 @@ function calcFinal(p: EditedPokemon, stat: StatKey): number {
 }
 
 function MoveSelector({
-  move, slot, onChange,
-}: { move: Move | null; slot: number; onChange: (m: Move) => void }) {
+  move, slot, movePool, onChange,
+}: { move: Move | null; slot: number; movePool: Move[]; onChange: (m: Move) => void }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const filtered = useMemo(
-    () => ALL_MOVES.filter(m => m.name.toLowerCase().includes(search.toLowerCase())).slice(0, 40),
-    [search]
+    () => movePool.filter(m => m.name.toLowerCase().includes(search.toLowerCase())).slice(0, 60),
+    [movePool, search]
   );
   return (
     <div className="relative">
@@ -255,6 +258,11 @@ function PokemonEditor({
 }: { pokemon: EditedPokemon; onUpdate: (p: EditedPokemon) => void; onRemove: () => void }) {
   const evUsed = totalEVs(pokemon.evs);
   const evLeft = EV_TOTAL_CAP - evUsed;
+  const movePool = useMemo(() => {
+    const ids = pokemon.availableMoveIds ?? pokemon.moves.map((move) => move.id);
+    const moves = ids.map((id) => MOVES[id]).filter(Boolean);
+    return moves.length ? moves.sort((a, b) => a.name.localeCompare(b.name)) : ALL_MOVES;
+  }, [pokemon.availableMoveIds, pokemon.moves]);
 
   function updateEV(stat: StatKey, ev: number, iv: number) {
     onUpdate({
@@ -292,7 +300,7 @@ function PokemonEditor({
               {pokemon.types.map(t => <TypeBadge key={t} type={t} size="sm" />)}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <div>
               <label className="text-[9px] uppercase tracking-wider text-muted-foreground block mb-0.5">Item</label>
               <ItemSelector item={pokemon.item} onChange={id => onUpdate({ ...pokemon, item: id })} />
@@ -310,6 +318,16 @@ function PokemonEditor({
                     : n.name;
                   return <option key={n.name} value={n.name}>{label}</option>;
                 })}
+              </select>
+            </div>
+            <div>
+              <label className="text-[9px] uppercase tracking-wider text-muted-foreground block mb-0.5">Tera Type</label>
+              <select
+                value={pokemon.teraType}
+                onChange={e => onUpdate({ ...pokemon, teraType: e.target.value as PokemonType })}
+                className="w-full px-2 py-1.5 rounded border border-border bg-muted/30 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"
+              >
+                {POKEMON_TYPES.map(type => <option key={type} value={type}>{type}</option>)}
               </select>
             </div>
           </div>
@@ -330,7 +348,7 @@ function PokemonEditor({
         <div className="text-[9px] uppercase tracking-wider text-muted-foreground mb-1.5">Moves</div>
         <div className="space-y-1.5">
           {[0, 1, 2, 3].map(i => (
-            <MoveSelector key={i} slot={i} move={pokemon.moves[i] ?? null} onChange={m => updateMove(i, m)} />
+            <MoveSelector key={i} slot={i} move={pokemon.moves[i] ?? null} movePool={movePool} onChange={m => updateMove(i, m)} />
           ))}
         </div>
       </div>

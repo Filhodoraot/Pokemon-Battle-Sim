@@ -93,6 +93,7 @@ export interface Pokemon {
   types: [PokemonType] | [PokemonType, PokemonType];
   baseStats: Stats;
   moves: Move[];
+  availableMoveIds?: string[];
   spriteUrl?: string;
   backSpriteUrl?: string;
   level: number;
@@ -105,6 +106,7 @@ export interface Pokemon {
   item?: string;
   ability?: string;
   nickname?: string;
+  teraType?: PokemonType;
 }
 
 export interface BattlePokemon extends Pokemon {
@@ -118,6 +120,9 @@ export interface BattlePokemon extends Pokemon {
   isActive: boolean;
   currentMoves: Move[];
   heldItem?: string;
+  originalTypes: [PokemonType] | [PokemonType, PokemonType];
+  teraType: PokemonType;
+  terastallized: boolean;
 }
 
 export interface BattleState {
@@ -129,6 +134,8 @@ export interface BattleState {
   winner: "player" | "opponent" | null;
   weather: Weather;
   weatherTurns: number;
+  playerTeraUsed: boolean;
+  opponentTeraUsed: boolean;
 }
 
 export type BattlePhase =

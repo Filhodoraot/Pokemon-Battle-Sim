@@ -4,7 +4,7 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
-Pokemon Battle Simulator lives in `artifacts/pokemon-battle` with a Socket.IO multiplayer API in `artifacts/api-server`. The simulator currently targets Ubers, OverUsed, and UU formats, and the Team Builder item database is populated from the user's provided competitive item list.
+Pokemon Battle Simulator lives in `artifacts/pokemon-battle` with a Socket.IO multiplayer API in `artifacts/api-server`. The simulator currently targets Ubers, OverUsed, and UU formats. The Team Builder item database is populated from the user's provided competitive item list, and the Pokémon/move roster is generated from the user's pasted roster plus Pokémon Showdown move/learnset data so each imported Pokémon uses a real movepool. Battles support full teams of up to 6 Pokémon, switching as a turn action, visible team panels, Tera Type selection/use, CPU battles, and same-PC local 1v1 battles.
 
 ## Stack
 

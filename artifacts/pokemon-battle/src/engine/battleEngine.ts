@@ -71,6 +71,9 @@ export function createBattlePokemon(pokemon: Pokemon): BattlePokemon {
     sleepTurns: 0,
     isActive: true,
     currentMoves: pokemon.moves.map(m => ({ ...m, pp: m.maxPp })),
+    originalTypes: pokemon.types,
+    teraType: pokemon.teraType ?? pokemon.types[0],
+    terastallized: false,
   };
 }
 
@@ -129,7 +132,15 @@ function calculateDamage(
 
   const effectiveness = getTypeEffectiveness(move.type, defender.types);
 
-  const stab = attacker.types.includes(move.type) ? 1.5 : 1;
+  let stab = 1;
+  if (attacker.terastallized) {
+    const hadOriginalStab = attacker.originalTypes.includes(move.type);
+    const hasTeraStab = attacker.teraType === move.type;
+    if (hasTeraStab && hadOriginalStab) stab = 2;
+    else if (hasTeraStab || hadOriginalStab) stab = 1.5;
+  } else {
+    stab = attacker.types.includes(move.type) ? 1.5 : 1;
+  }
 
   const burnMod =
     move.category === "Physical" && attacker.status === "burn" ? 0.5 : 1;
@@ -261,16 +272,46 @@ function applyEndOfTurnEffects(
   return p;
 }
 
+function terastallize(
+  pokemon: BattlePokemon,
+  logs: BattleLogEntry[],
+  name: string
+): BattlePokemon {
+  if (pokemon.terastallized) return pokemon;
+  logs.push(makeLog(`${name} terastallized into ${pokemon.teraType} type!`, "info"));
+  return {
+    ...pokemon,
+    types: [pokemon.teraType],
+    terastallized: true,
+  };
+}
+
 export function executeTurn(
   state: BattleState,
   playerMoveIndex: number,
-  opponentMoveIndex: number
+  opponentMoveIndex: number,
+  playerTerastallize: boolean = false,
+  opponentTerastallize: boolean = false,
+  playerHasBackup: boolean = false,
+  opponentHasBackup: boolean = false
 ): BattleState {
   const logs: BattleLogEntry[] = [];
   let player = { ...state.playerPokemon };
   let opponent = { ...state.opponentPokemon };
   let weather = state.weather;
   let weatherTurns = state.weatherTurns;
+  let playerTeraUsed = state.playerTeraUsed;
+  let opponentTeraUsed = state.opponentTeraUsed;
+
+  if (playerTerastallize && !playerTeraUsed) {
+    player = terastallize(player, logs, player.name);
+    playerTeraUsed = true;
+  }
+
+  if (opponentTerastallize && !opponentTeraUsed) {
+    opponent = terastallize(opponent, logs, opponent.name);
+    opponentTeraUsed = true;
+  }
 
   const playerMove = player.currentMoves[playerMoveIndex];
   const opponentMove = opponent.currentMoves[opponentMoveIndex];
@@ -523,6 +564,14 @@ export function executeTurn(
     winner = null;
     phase = "game_over";
     logs.push(makeLog("It's a draw!", "info"));
+  } else if (opponent.currentHp <= 0 && opponentHasBackup) {
+    winner = null;
+    phase = "select_move";
+    logs.push(makeLog(`${opponent.name}'s team needs to send in another Pokémon!`, "info"));
+  } else if (player.currentHp <= 0 && playerHasBackup) {
+    winner = null;
+    phase = "select_move";
+    logs.push(makeLog(`${player.name}'s team needs to send in another Pokémon!`, "info"));
   } else if (opponent.currentHp <= 0) {
     winner = "player";
     phase = "game_over";
@@ -545,6 +594,8 @@ export function executeTurn(
     winner,
     weather,
     weatherTurns,
+    playerTeraUsed,
+    opponentTeraUsed,
   };
 }
 
@@ -572,5 +623,7 @@ export function initBattle(playerPokemon: Pokemon, opponentPokemon: Pokemon): Ba
     winner: null,
     weather: "none",
     weatherTurns: 0,
+    playerTeraUsed: false,
+    opponentTeraUsed: false,
   };
 }
